@@ -1,0 +1,8 @@
+/zenodo_stage/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.xdv
+.DS_Store

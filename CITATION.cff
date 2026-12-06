@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using its results or verification software."
+title: "Total coloring beyond an independent set"
+version: "1.0.0"
+date-released: 2026-12-07
+type: software
+repository-code: "https://github.com/zxcipo753/total-coloring-independent-cores"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+preferred-citation:
+  type: unpublished
+  title: "Total coloring beyond an independent set"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  url: "https://github.com/zxcipo753/total-coloring-independent-cores/releases/tag/v1.0.0"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"

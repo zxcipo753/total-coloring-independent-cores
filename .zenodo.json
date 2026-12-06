@@ -1,0 +1,37 @@
+{
+  "title": "Total coloring beyond an independent set",
+  "description": "For a finite simple graph of maximum degree d, deleting an independent set to leave a pseudoforest or a subcubic bipartite graph suffices for a total coloring with d+2 colors. An arbitrary subcubic remainder suffices when d is at least eight. A matching covering its degree-three vertices lowers this threshold to seven. A multigraph fan insertion inequality constructs disjoint vertex-color lists on shared auxiliary endpoints. Further results treat odd cycle grafts, edge-deletion precoloring extension, and the exact minimum vertex palette on a regular tripartite family. The accompanying standard-library verifier reproduces the six-label extension census through order eight.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-07",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "keywords": [
+    "total coloring",
+    "graph edge coloring",
+    "pseudoforests",
+    "subcubic graphs",
+    "matchings",
+    "list coloring"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/total-coloring-independent-cores/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

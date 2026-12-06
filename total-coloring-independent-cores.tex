@@ -1,0 +1,522 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.15in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage[colorlinks=true,allcolors=blue!45!black,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Total coloring beyond an independent set},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Total coloring of graphs with prescribed induced cores}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\tc}{\chi^{\prime\prime}}
+\newcommand{\dd}{\Delta}
+\newcommand{\edges}{E}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\definecolor{ink}{HTML}{253746}
+\definecolor{accent}{HTML}{1A6766}
+\definecolor{rust}{HTML}{924628}
+\tikzset{v/.style={circle,fill=ink,inner sep=2.1pt},dummy/.style={rectangle,draw=accent,fill=accent!7,rounded corners=1pt,minimum size=6mm,inner sep=2pt},markeredge/.style={accent,thick},match/.style={rust,line width=2pt},physical/.style={draw=ink,semithick},note/.style={font=\small,align=center},every label/.style={font=\small}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=6000 \widowpenalty=6000
+\title{\bfseries Total coloring beyond an independent set}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}. \href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}.}}
+\date{December 7, 2026}
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}
+  {\LARGE\@title\par}\vskip 1.0em
+  {\large\@author\par}\vskip .45em
+  {\@date\par}
+\end{center}\vskip .6em}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be an independent set in a finite simple graph $G$ of maximum degree $d$. We prove that $G$ has a total coloring with $d+2$ colors if $G-A$ is a pseudoforest or a subcubic bipartite graph, with no restriction on $d$. For an arbitrary subcubic $G-A$ the same bound holds when $d\ge8$, and when $d\ge7$ if a matching covers its vertices of degree three. In these degree ranges $A$ can be monochromatic. The proofs insert auxiliary edges into an ordinary edge coloring. A shared auxiliary endpoint enforces disjoint lists of available vertex colors, and a path cover controls how many edges meet there. We also treat trees of odd cycle blocks, give regular Class~2 examples separating the core hypotheses, and determine the minimum vertex palette in a family of regular tripartite graphs. A separate precoloring extension argument applies to graphs that admit a $d$-edge coloring after one edge deletion or a suitable matching deletion.
+\end{abstract}
+\smallskip
+\noindent\textbf{Keywords.} Total coloring, edge coloring, pseudoforest, subcubic graph, matching.\\
+\textbf{2020 Mathematics Subject Classification.} Primary 05C15. Secondary 05C70.
+
+\section{The core outside an independent set}
+A total coloring of $G$ assigns colors to its vertices and edges. Two adjacent vertices, two edges sharing an endpoint, and an edge and either endpoint must receive distinct colors. Write $\tc(G)$ for the minimum size of the palette. A vertex of degree $d=\Delta(G)$ and its incident edges already use $d+1$ colors. The Total Coloring Conjecture of Behzad and Vizing asks whether $d+2$ always suffice. We call this the strong bound and $d+3$ the weak bound.
+
+Fix an independent set $A$ and write $H=G-A$. Even if $H$ is edgeless, the bipartite graph between $A$ and $H$ can be arbitrarily dense. If $H$ contains a triangle, a proper edge coloring of this cut may leave its three vertices with pairwise disjoint sets of missing colors. Thus the freedom to change cut-edge colors during the construction matters. Our results constrain the induced graph $H$ alone. We call it the \emph{core} throughout. The classical maximum-degree core $G[\{v:d_G(v)=d\}]$ will always be identified explicitly.
+
+\begin{theorem}\label{th:covered}
+If $H$ is subcubic and has a matching covering every vertex of degree three in $H$, then for $d\ge7$ there is a $(d+2)$-total coloring in which $A$ is monochromatic. If $H$ is also bipartite, the same conclusion holds for $d\ge6$, and the numerical bound holds for every $d$.
+\end{theorem}
+
+\begin{theorem}\label{th:paths}
+If $H$ is subcubic and $d\ge8$, there is a $(d+2)$-total coloring in which $A$ is monochromatic.
+\end{theorem}
+
+\begin{theorem}\label{th:pseudo}
+If each component of $H$ has at most one cycle, then $\tc(G)\le d+2$. For $d\ge4$ the coloring can make $A$ monochromatic.
+\end{theorem}
+
+Theorem~\ref{th:pseudo} includes arbitrary trees, odd unicyclic graphs with trees attached at any vertices, and all cores of maximum degree at most two. Its conclusion already reaches hosts of chromatic number four. Theorems~\ref{th:covered} and~\ref{th:pseudo} are incomparable even when one can choose $A$ afresh (Section~\ref{sec:separate}). We extend the odd-cycle construction to certain cacti in Section~\ref{sec:cactus}.
+
+\paragraph{Degree conventions.}
+All graphs under consideration are finite and simple, except for the explicitly constructed auxiliary multigraphs. The strong bound is classical through degree five. At degree two, alternate vertices and edges around each component. A total coloring is a coloring of this path or even cycle in which positions at distance at most two differ. A direct cycle construction uses blocks $123$ and $1234$ cyclically, since each even length at least six is a sum of threes and fours. Degree zero or one is immediate. Rosenfeld and Vijayaditya treated degree three~\cite{ros,vij}, and Kostochka treated degrees four and five~\cite{k4,k5}. For degree six we distinguish the direct constructions above from the separate preprint of Wu and Peng~\cite{six}, whose Theorem~1.1 gives eight colors for every simple graph of maximum degree at most six. These small-degree citations supply a color count. A prescription on $A$ requires its own proof.
+
+In particular the matching-covered case of Theorem~\ref{th:covered} has the strong bound for all $d$, using~\cite{six} only at six in the nonbipartite case. Every bridgeless subcubic graph has the required matching, including $K_4$, the Petersen graph and every bridgeless cubic snark. With~\cite{six}, the only degree left by the general subcubic result is seven, and a remaining core must have a bridged component without such a matching. Section~\ref{sec:syl} treats one of these cores at seven for every choice of the cut.
+
+\paragraph{Relation to earlier bounds.}
+Hind~\cite{hind} bounded the total chromatic number in terms of the chromatic index and the vertex chromatic number. Chew's 1994 thesis~\cite{chewth} gives $\chi'(G)+2$ for chromatic number three or four, and $\chi'(G)+3$ for six or seven. We use the statement in Basavaraju, Chandran, Francis and Naskar~\cite[Theorem~22]{bas}, componentwise. On a Class~2 host $\chi'(G)=d+1$, and this extra color is precisely the loss our constructions must avoid. The independent-set size criterion in Yap and Chew~\cite[Lemma~2.4]{yap} uses $\alpha(G)\ge |V(G)|-d-1$. Our separating families have $\alpha(G)<|V(G)|-d-1$. High-degree theorems such as Hilton and Hind's~\cite{hilton} impose a relation between maximum degree and host order. Chetwynd, Hilton and Cheng~\cite{chc} instead impose a high minimum degree on the host. The regular hosts in Section~\ref{sec:separate} have $d<|V(G)|/4$.
+
+The decomposition into an independent set and a forest is usually called near-bipartiteness. Its recognition has been studied, for example, by Bonamy et al.~\cite{near}. Isobe, Zhou and Nishizeki~\cite{degenerate} obtain a $(d+1)$-total coloring for an $s$-degenerate \emph{host} with $d\ge4s+3$. The example $G=K_{n,n}$ with $A$ one shore separates the two sparsity parameters. Sasaki et al.~\cite{sasaki} four-total-color particular cubic families, including a family of snarks. Here it is the entire cubic graph that may be left after deleting $A$, with arbitrary cut edges still to color. Determining the exact total chromatic number is NP-hard even for cubic bipartite hosts~\cite{sanchez}. In our proofs the cut enters through degrees in an edge coloring, which leaves the structure theorem free to act entirely on $H$.
+
+\section{Inserting a marker into an edge coloring}\label{sec:fan}
+Choose a matching $M$ in $H$, reserve one color $X$ for $A$ and for $M$, and write $q=d+1$. Vizing's theorem gives an ordinary $q$-edge coloring of the simple graph $G-M$. Call its edges \emph{physical edges}. At an endpoint of $M$ we can add two auxiliary edges without exceeding degree $q$. At any other core vertex we can add one. If edges from $v$ and $w$ go to the same new vertex $D$, their colors differ. Upon erasing the auxiliary edges, their colors become available at the corresponding physical vertices. Thus a shared $D$ can enforce a vertex constraint on an edge $vw$, including an edge of $M$ itself. We call the auxiliary edges \emph{markers}. Their other endpoints, the \emph{dummy vertices}, have no role in the final graph.
+
+The obstacle is that inserting a marker may require recoloring existing edges. The following numerical version of the multigraph fan argument is convenient because its hypothesis can be checked from degrees during insertion. Multigraph fan inequalities and their relation to Vizing's adjacency lemma are classical, see Chew~\cite{chewfan}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[v,label=below:$x$] (x) at (0,0) {};
+\node[dummy] (d) at (3.2,0) {$D_e$};
+\draw[markeredge] (x) to[bend left=24] (d);
+\draw[markeredge] (x) to[bend right=24] (d);
+\draw[markeredge,dashed,-{Stealth[length=2mm]}] (x)--(d);
+\node[note] at (1.65,.82) {$p$ old markers};
+\node[note] at (1.7,-.85) {new marker};
+\foreach \i/\y in {a/.85,b/0,c/-.85}{\node[v] (\i) at (-1.55,\y) {}; \draw[physical] (x)--(\i);}
+\draw[rust,thick] (-1.55,.85) circle (.12) (-1.55,0) circle (.12);
+\node[note,anchor=east] at (-1.88,.45) {$z$ saturated\\neighbors};
+\end{tikzpicture}
+\caption{A fan centered at the real vertex $x$. When the other spokes are simple, only their saturated endpoints are charged. Each old edge to $D_e$ is charged separately.}\label{fig:fan}
+\end{figure}
+
+\begin{lemma}[Multigraph fan insertion]\label{lem:fan}
+In a loopless multigraph properly edge-colored from $[q]$, let $h(v)$ be the number of colors missing at $v$. To insert an additional edge $xy$, write $p$ for the current multiplicity of $xy$ and $m_{xw}$ for that of $xw$. Recoloring and insertion are possible provided $h(x)\ge1$ and
+\begin{equation}
+ h(y)>p+\sum_{w\in N(x)\setminus\{y\}}\max\{0,m_{xw}-h(w)\}.
+ \label{eq:fan}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start a set $R$ at $y$. If $v\in R$ misses a color on a spoke at $x$, add the spoke's other endpoint. For each first arrival record the earlier vertex and the spoke. A common missing color at $x$ and a reached vertex allows the following rotation. Along its parent chain move each spoke color to the preceding slot, starting with the vacant $xy$, and fill the last vacancy with the common color. Equivalently one may first uncolor the chain and make the same assignments simultaneously. Every transferred color was missing at its recipient.
+
+Suppose the closure has no common missing color with $x$. Each color missed in $R$ occurs on a spoke ending in $R$. There are $p+\sum_{w\in R-\{y\}}m_{xw}$ such spokes, while \eqref{eq:fan} gives
+\[
+ h(y)+\sum_{w\in R-\{y\}}h(w)>p+\sum_{w\in R-\{y\}}m_{xw}.
+\]
+Some color $b$ is consequently missed at two vertices of $R$. Let $a$ be missing at $x$. Both vertices carry $a$ and are endpoints of alternating $a,b$ paths. At most one is on the path containing $x$, which is itself an endpoint since it carries $b$. Interchange $a,b$ on a path avoiding $x$ that starts at one of the two vertices. Only its endpoints change missing colors. Every affected endpoint in $R$ formerly missed $b$, since none missed $a$. The earliest such endpoint now misses $a$. All earlier parent-chain missing colors and all spokes at $x$ are intact. The chain therefore completes the insertion.
+\end{proof}
+
+If every other spoke is simple, the sum in \eqref{eq:fan} counts neighbors of zero slack, say $z$. Strictness matters. With three colors on $xw,yw,yw$, insertion of $xy$ has $(h(y),z,p)=(1,1,0)$. With three colors on $xw,yw,xy$, a second $xy$ has $(1,0,1)$. In each case the four edges are pairwise incident. Throughout our applications every vertex of $A$ has degree at most $q-1$ in the colored multigraph.
+
+\paragraph{Reading the lists.}
+After all insertions, let $L(v)$ consist of the colors of the markers at $v$. If an unmarked vertex needs one ordinary color, take any color missing on its physical star. Once the lists properly color $H$, all incidence constraints follow from the augmented edge coloring and the choice of $X$. On a path with lists of size at least two except possibly at a single vertex, choose there first and work toward both ends. On a cycle of two-element lists, if two consecutive lists differ, choose at the first vertex a color absent from the second and walk the long way around. Identical lists work on an even cycle by alternation. These observations also apply to edge lists on paths and even cycles, via their line graphs.
+
+\section{A pseudoforest and the edge held in reserve}\label{sec:pseudo}
+Consider a triangle with several leaves at each vertex. To color its vertices from pairs of ordinary colors, it would help to put two neighboring pairs on the same dummy. It would also help to attach every leaf marker to the dummy of its parent. Doing both can exceed the palette at a single dummy. We break the symmetry of the cycle at one vertex. Its color will be separated from one cycle neighbor before choosing any vertex colors. The edge to a leaf that conflicts with this choice remains available for a final repair.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[v,label=above:$r$] (r) at (0,0) {};
+\node[v,label=right:$s$] (s) at (1.55,0) {};
+\node[v,label=below:$t$] (t) at (.8,-1.2) {};
+\node[v,label=left:$u$] (u) at (-1.15,-.4) {};
+\node[dummy] (ds) at (.8,1.15) {$D_s$};
+\node[dummy] (dr) at (-1.6,.95) {$D_r$};
+\draw[physical] (u)--(r)--(s) (r)--(t);
+\draw[match] (s)--(t);
+\draw[markeredge] (u)--(dr) (r)--(ds) (s) to[bend right=15] (ds) (s) to[bend left=15] (ds);
+\begin{scope}[xshift=4.6cm]
+\node[v,label=above:$r$] (rr) at (0,0) {};
+\node[v,label=above:$s$] (ss) at (1.55,0) {};
+\node[v,label=below:$t$] (tt) at (.8,-1.2) {};
+\node[v,label=left:$u$] (uu) at (-1.15,-.4) {};
+\draw[physical] (rr)--(ss) (rr)--(tt);
+\draw[match] (ss)--(tt) (rr)--(uu);
+\node[note] at (.1,1.12) {If $u$ conflicts with $r$,\\give $u$ the old color of $ru$.};
+\end{scope}
+\end{tikzpicture}
+\caption{An odd-cycle root and a conflicting leaf. Heavy edges carry $X$. The root marker goes to $D_s$ and the root's leaf markers go to $D_r$. The repair adds $ru$ to the matching.}\label{fig:repair}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:pseudo}]
+For $d\le3$ use the small-degree results. Suppose $d\ge4$. Extend $A$ to a maximal independent set $A'$. The induced graph $H'=G-A'$ is still a pseudoforest, and every vertex in it has a neighbor in $A'$. In particular $d_{H'}(v)\le d-1$. Call a vertex of degree at least two in $H'$ internal.
+
+\emph{The matching.} Match the vertices of each even cycle alternately. On each odd cycle choose an oriented edge $rs$, leave $r$ uncovered and match consecutively along the path obtained by removing $r$. Root every nontrivial tree at an internal vertex when there is one. Work away from the tree root or the cycle, matching each still uncovered vertex having children to one child, except that $r$ always stays uncovered. Children considered at this step have no previous matching edge. Include the edge of each single-edge component. This gives a matching $M$ covering all internal vertices except the odd-cycle roots. In particular every leaf adjacent to such a root is uncovered.
+
+\emph{The dummies.} Give $A'$ and $M$ color $X$ and color the physical edges with $q=d+1$ colors. Assign each internal $v$ its own $D_v$. An ordinary internal vertex sends two markers there if it has an internal neighbor, and one otherwise. Each odd-cycle root sends a single marker to $D_s$ instead. Each uncovered leaf of full host degree with internal parent $v$ sends one marker to $D_v$. The load at $D_s$ is at most $3+(d-3)=d$, since $s$ has two cycle neighbors and a neighbor in $A'$. At $D_r$ there are only leaf markers. Elsewhere an internal neighbor and a neighbor in $A'$ leave room for at most $d-2$ leaves. A star center sends just one marker and has at most $d-1$ leaves. Thus every dummy has final degree at most $d$.
+
+At each distinguished edge $rs$, first insert $rD_s,sD_s,sD_s$ in that order. During these steps only the other distinguished vertex of that component can be saturated among the center's physical neighbors. The dummies are distinct between components. Hence $h(D_s)\ge q-2\ge3>1+1\ge z+p$. At each remaining internal vertex take distinct missing colors directly for the markers to its still unused dummy. The physical star of a matched vertex misses at least two. Finally insert the leaf markers. Their centers have at most one potentially saturated neighbor, their new spokes have multiplicity zero, and $h(D_v)\ge q-(d-1)=2$. Lemma~\ref{lem:fan} applies, including when many components meet the same vertex of $A'$.
+
+\emph{The vertex colors.} On the internal vertices remove the constraint $rs$ in each odd component because the two lists there are disjoint. The opened component is a tree and we color from $r$ outward. In a tree with at least two internal vertices every internal list has size two. In an even unicyclic component first color the cycle from its pairs, then its branches. A single internal vertex needs just one color. An isolated vertex has a missing physical color, and the two endpoints of a single-edge component each have at least two. For a leaf of less than full host degree, or a matched leaf, choose one of its at least two physical missing colors different from its parent's color. Every remaining leaf at an ordinary parent is separated by its marker.
+
+At $r$ the remaining leaves have distinct marker colors at $D_r$. At most one, say $u$, agrees with $r$. Give $ru$ color $X$ and give $u$ the former color $c$ of $ru$. Both endpoints were uncovered, so $M+ru$ is a matching. The color $c$ is now free at $u$ and differs from the color at $r$ since $ru$ formerly bore $c$. All other neighbors of $u$ have color $X$. Each component requires at most one additional matching edge. This completes the coloring.
+\end{proof}
+
+\paragraph{A direct construction for maximum core degree two.}
+In this case one can keep $A$ monochromatic even at small degrees. Assume $d>0$. Choose one edge of each odd cycle of $H$, forming a matching $P$. Let $Z$ be the isolates of $H$ of full host degree. A cut matching $N$ covers $Z$ using edges from $Z$ to $A$, since the $d|U|$ edges from any $U\subseteq Z$ meet at least $|U|$ neighbors. In the graph formed by $P$ and the cut edges outside $N$, every vertex of $H$ has degree less than $d$. At nonisolates at least one core edge is absent, including at both ends of a selected edge. The degree-$d$ vertices are independent, so Fournier's theorem gives a $d$-edge coloring. Give $A$ color $X$ and $N$ color $Y$. Each isolate has a missing ordinary color. Alternate $X,Y$ on each path, starting with $X$, and on each even cycle. Internal vertices have at least two ordinary choices. A path endpoint on an $X$ edge can also take $Y$, leaving at most one endpoint with just one choice. For an odd cycle with selected edge $uv$, alternate $X,Y$ on the remaining even-length path, with $X$ at $u$. Give $u$ color $Y$. Start at $v$ with an available ordinary color and follow the path toward $u$. Each internal vertex has at least two choices, and both neighbors of $u$ differ from its special color.
+
+\section{A matching covering the degree-three vertices}\label{sec:matching}
+If $M$ covers every degree-three vertex then $K=H-M$ is a union of paths, cycles and isolated vertices. Each endpoint of $M$ has room for two markers. Assigning the four markers from the endpoints of $e$ to $D_e$ resolves the constraint on $e$. There are two complications. Uncovered vertices may have only one available color, and a fully covered odd cycle of $K$ might receive identical pairs at every vertex.
+
+\paragraph{Uncovered vertices and the bipartite case.}
+Augment the given matching to maximum cardinality. An augmenting path preserves all previously covered vertices. In the bipartite case we obtain the initial matching by taking any color class in a three-edge coloring of $H$, available by K\H{o}nig's theorem. The set $U$ of unmatched vertices is independent in $H$. Orient each path of $K$ from one end, and each cycle cyclically. For each $u\in U$ with predecessor $v$, send one marker from $u$ to the dummy of $v$'s matching edge. Its color is then absent from $v$'s pair of colors. An uncovered vertex without predecessor takes one missing physical color. Upon deleting these protected predecessor edges, each resulting path segment contains at most one singleton list. This also opens any cycle that meets $U$.
+
+In the bipartite case each $D_e$ receives at most one extra marker. Its two endpoints each have at most one successor. If they were predecessors of two distinct unmatched vertices, those vertices and $e$ would give a three-edge augmenting path. One vertex cannot have two predecessors. Insert all ordinary pairs first, then the single markers. For a pair insertion $h(D_e)\ge q-3$, $p\le1$ and $z\le2$, since each physical neighbor outside $A$ belongs to $K$. For a single insertion $h(D_e)\ge q-4$, $p=0$ and $z\le2$. Both are strict in \eqref{eq:fan} for $d\ge6$. Every remaining intact cycle is even and all its lists have size two. Section~\ref{sec:fan} finishes the proof of the bipartite part of Theorem~\ref{th:covered}. This argument at degree six uses only ordinary edge-coloring theorems.
+
+\paragraph{Fully covered odd cycles.}
+In the general case consider a fully covered odd cycle of $K$. If it has an $M$-chord, the two chord endpoints receive disjoint pairs from their common dummy. The lists on the cycle therefore cannot all be identical. Call the remaining fully covered odd cycles \emph{exceptional}. Every matching edge at such a cycle leads to another component of $K$. A naive identification of two matching dummies could bring eight ordinary markers together before any uncovered vertex is considered. Instead we move the markers of one vertex on the cycle and resolve its matching edge in the order of the components.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[note] at (-2.2,1.05) {Component order};
+\node[dummy] (a) at (-2.2,.35) {$C_0$};
+\node[dummy] (b) at (-3,-.75) {$C_1$};
+\node[dummy] (c) at (-1.4,-.75) {$C_2$};
+\draw[-Stealth,physical] (a)--(b);\draw[-Stealth,physical] (a)--(c);
+\node[v,label=above:$r$] (r) at (1.25,.45) {};
+\node[v,label=left:$u$] (u) at (.35,-.65) {};
+\node[v,label=right:$v$] (v) at (2.15,-.65) {};
+\draw[physical] (u)--(r)--(v);\draw[physical,densely dotted] (u) to[bend right=35] (v);
+\node[dummy] (du) at (-.05,.7) {$D_{e_u}$};
+\node[dummy] (dv) at (2.65,.7) {$D_{e_v}$};
+\draw[markeredge] (r)--(du) (r)--(dv);
+\draw[markeredge] (u) to[bend left=12] (du) (u) to[bend right=12] (du)
+(v) to[bend left=12] (dv) (v) to[bend right=12] (dv);
+\node[note] at (1.25,-1.45) {The two dummies are distinct.};
+\end{tikzpicture}
+\caption{The parent component supplies the color of the matching partner of $r$. Each root marker shares a dummy with a different cycle neighbor. Four ordinary markers and at most two requests meet any one dummy.}\label{fig:route}
+\end{figure}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:covered}]
+Contract the components of $K$ and retain the matching edges between distinct components. In each connected part that contains ordinary components, grow a spanning forest from all those components as roots. In each other part every component is exceptional. Such a part contains at least two cycles since every matching edge exits its cycle. Choose two adjacent cycles as initial roots, retain one matching edge between them and grow a forest outward from the pair. At an exceptional cycle with a parent, take the endpoint $r$ of the parent edge as its cycle root. For the initial pair take the two endpoints of their connecting edge.
+
+At $r$, move its two markers off its own matching dummy. Send one to the matching dummy of each cycle neighbor. These two dummies are distinct, since otherwise the two neighbors would be joined by an $M$-chord. Neither neighbor is the cycle root, and both send their usual pairs. The extra requests at a matching endpoint come either from an uncovered successor in an ordinary component or from the unique root of its exceptional cycle. Thus each endpoint accounts for at most one request. Each dummy receives at most four ordinary markers and two further markers.
+
+Insert ordinary pairs first, as before. Next insert the requests, one spoke at a time. There are at most two potentially saturated physical neighbors, $p=0$ and $h(D_e)\ge q-5=d-4\ge3$. When the center is a cycle root that already has a spoke to its other dummy, that spoke contributes zero to \eqref{eq:fan} because it is simple, and the other dummy has final degree at most six. All real centers have the required vacancy.
+
+Color the ordinary components first. Their matched endpoints still use their own pairs, so each $M$-chord protects two different lists. The path and cycle rules apply. Next color exceptional cycles in forest order. At a root choose one of its two distinct colors that differs from the already chosen color of its matching partner. For a paired start choose the first root freely and have the second avoid it. Whichever color was chosen, it is absent from the list at one of the two cycle neighbors. Starting at the root, color in the other direction, leaving that neighbor to the end. Its final constraint at the root holds automatically. A matching edge whose endpoints both use their own dummy is protected directly. Every matching edge at a moved root is protected by the parent order or by the paired start. This accounts for every edge of $H$.
+\end{proof}
+
+\begin{lemma}[A matching covering prescribed vertices]\label{lem:tutte}
+For $T\subseteq V(J)$ let $o_T(J-S)$ count the odd components of $J-S$ contained entirely in $T$. A matching covers $T$ if and only if $o_T(J-S)\le |S|$ for every $S\subseteq V(J)$.
+\end{lemma}
+\begin{proof}
+Necessity follows by matching each such odd component to a distinct vertex in $S$. For sufficiency, adjoin a clique of $n=|V(J)|$ vertices and join all of them to $V(J)-T$. The empty graph is immediate. Delete old vertices $S$ and $j<n$ new vertices. The surviving clique collects every component containing an old vertex outside $T$. The number of odd components is at most $o_T(J-S)+1\le |S|+1$, sufficient if $j>0$. For $j=0$ it has the parity of $|S|$ since the augmented graph has even order. When $j=n$ there are at most $n-|S|$ components. Tutte's perfect matching theorem now applies, and restriction to old edges covers $T$.
+\end{proof}
+
+In a bridgeless subcubic graph let $T$ be the degree-three vertices. A component $C$ counted by $o_T(H-S)$ has odd boundary $3|C|-2|E(C)|$, hence boundary at least three. Counting edges into $S$ proves the criterion. More precisely, in a connected subcubic graph let $b$ count such components with just one boundary edge. Then $3o_T-2b\le3|S|$. Any violation needs at least two distinct bridges, and in a cubic component it needs at least three since $o_T-|S|$ is even. For a sharp example, join the subdivision vertices of two copies of a once-subdivided $K_4$ to a new vertex of degree two. Each odd shore would require its own bridge in the matching.
+
+\section{Path covers without a covering matching}\label{sec:paths}
+A matching that leaves a degree-three vertex uncovered gives it just one marker. A path can start at such a vertex because only the later vertices need two choices. This suggests covering $H$ by vertex-disjoint paths and making each first vertex the exception on its path. Edges between paths now determine where to send the markers.
+
+Given an ordered path cover, keep the path edges for greedy vertex coloring. Match consecutive pairs on each even-order path, and on each odd-order path leave the first vertex free and match the remaining pairs. Give the first vertex one marker and each other vertex two. Let $Q$ consist of all the core vertices with just the edges outside the retained paths. Use one dummy for each component of $Q$, receiving every marker from that component. The lists on every edge of $Q$ are then disjoint. Notice that matching edges on the paths remain constraints for vertex coloring even though they have been removed from the physical graph.
+
+One already gets $d\ge9$ by successively taking a path maximal at both ends among the unused vertices. Endpoints of distinct paths cannot be adjacent because the earlier path could have been extended. Internal vertices have $Q$-degree at most one. A nontrivial path endpoint has $Q$-degree at most two. A singleton can be the center of a three-leaf star, but contributes only one marker. Thus each component of $Q$ is an isolated vertex, a star, or two joined endpoints of the same path with at most one additional neighbor each. The latter component includes the single-marker first vertex. In all cases the load is at most seven. At a double-marker center at most two physical core neighbors remain and $p\le1$. At a single-marker center at most three remain and $p=0$. Hence $z+p\le3$ and $h(D)\ge q-6>3$ when $d\ge9$. At eight the last insertion at a load of seven needs one more unit of slack.
+
+\begin{lemma}\label{lem:cover}
+Every subcubic graph has a path cover of minimum cardinality in which each singleton has graph degree at most one. In a minimum-cardinality cover, no edge joins vertices of different paths that can each be made an endpoint by reordering their respective paths on the same vertex sets.
+\end{lemma}
+\begin{proof}
+The last statement follows by concatenation. Among minimum-cardinality covers minimize first the number of singletons and then the sum of their graph degrees. Suppose $u$ is a singleton with $d_H(u)\ge2$. Its neighbors cannot be endpoints. If a neighbor $w$ is internal on a path of order at least four, one side of $w$ has at least two vertices. Detach that side as a path. Prepend $u$ at $w$ to the path formed from the other side. This replaces two paths by two nonsingletons. Therefore every neighbor is the middle of a three-vertex path.
+
+We can exchange the current singleton with either end of such a path, retaining its middle. Let $S$ be the vertices reachable as the moving singleton by any sequence of these exchanges, with all other singleton positions held fixed. Every such cover still minimizes the first two quantities, so the preceding endpoint and splitting arguments apply in it. Every $v\in S$ has $d_H(v)\ge d_H(u)$ by the third minimization in the original cover. All three-path middles retain their identities at every exchange. In particular, with $C$ the union of the open neighborhoods of vertices of $S$, every vertex of $C$ is an original middle, while $S$ consists only of $u$ and original ends. Hence $S\cap C=\varnothing$ and $S$ is independent.
+
+For clarity, the last assertion also rules out two possible edges between reachable ends. If the two original ends of one three-path were adjacent, then the path would close to a triangle. At the first visit to its middle one could open the triangle there and merge it with the current singleton. If two ends belong to different three-paths, move one to the singleton position. The other is then an endpoint somewhere in the cover: exchanges never turn it into a middle. Their edge merges the singleton with that path. The same immediate merge excludes an edge from $u$ to an original endpoint.
+
+For each $w\in C$, follow a sequence until a singleton first sees $w$, before any exchange at $w$. Its two original ends are still there, and either can be exchanged out. Conversely an end can first become a singleton only at its original middle. The original three-paths are disjoint, whence
+\[
+             |S|=1+2|C|,\qquad C=N_H(S).
+\]
+Counting edges between the two disjoint sets gives $2|S|\le3|C|$, a contradiction.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[v,label=above:$u$] (u) at (-3,.95) {};
+\node[v,label=below:$a$] (a) at (-4,0) {};
+\node[v,label=below:$w$] (w) at (-3,0) {};
+\node[v,label=below:$b$] (b) at (-2,0) {};
+\draw[physical] (a)--(w)--(b);\draw[markeredge,dashed] (u)--(w);
+\node[note] at (-3,-.82) {Exchange $u$ for $a$ or $b$.};
+\node[v,label=above:$r$] (r) at (.45,.72) {};
+\node[v,label=above:$s$] (s) at (2,.72) {};
+\node[v,label=left:$t$] (t) at (.35,-.25) {};
+\node[v] (f) at (2.08,-.25) {};
+\node[v,label=above:$a'$] (a2) at (-.62,.72) {};
+\node[v,label=above:$b'$] (b2) at (3.07,.72) {};
+\draw[markeredge,line width=1.6pt] (a2)--(r)--(s)--(b2);
+\draw[physical] (r)--(t) (s)--(f);\draw[physical,dotted] (t) to[bend right=24] (f);
+\node[note] at (1.22,-.88) {Load $2+1+2+2=7$.};
+\end{tikzpicture}
+\caption{Left, reachable singleton positions expose original pairs of ends. Right, the heavy edges belong to $Q$. The chordless odd cycle is opened at $rs$. The vertex $t$ retains slack until the last marker from $r$.}\label{fig:seven}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:paths}]
+Choose a cover as in the proof of Lemma~\ref{lem:cover}. A path of order at least three whose ends are adjacent is \emph{closable}. Its given cycle can be opened at any vertex to make that vertex an endpoint. Retain each closable even-order path as an even cycle, use a perfect matching on it, and give every vertex two markers.
+
+On a closable odd-order path whose cycle has a chord $ij$, use cyclic indices. Remove $i(i+1)$ and $j(j+1)$ and insert $ij$. The remaining two arcs joined by the chord form a Hamilton path with ends $i+1,j+1$. For some chord this pair is nonadjacent. Otherwise cyclic successor would carry every chord to another chord. Translating a single chord all the way around would give every vertex a chord, and subcubicity would make the chords a perfect matching on an odd vertex set. Choose a chord giving nonadjacent ends and retain the resulting path. Every new endpoint was already available as an endpoint on the original vertex set. The endpoint separation between different paths persists.
+
+For each remaining closable odd path the cycle is chordless. Choose a vertex $r$ of minimum core degree on it and remove a cycle edge $rs$. Order the resulting path from $r$ to $s$ and denote its second vertex by $t$. On all retained paths use the first-vertex rule and the alternating matching described above. Define $Q$ by deleting all retained path and even-cycle edges. A singleton, a retained cycle vertex and an internal path vertex all have $Q$-degree at most one. Endpoints on different units cannot be adjacent, and endpoints of an ordinary path are nonadjacent in $Q$. Consequently a component without a joined pair $r,s$ has at most six markers since it is an isolated vertex, an edge or a star with at most two leaves. The only way to attain seven is the component $a'-r-s-b'$ of Figure~\ref{fig:seven}, where $a'$ and $b'$ are distinct external neighbors. Here $r$ has one marker and each other vertex two.
+
+For this last case $t$ belongs to a component of $Q$ of order at most two. Indeed the cycle is chordless and $t$ has at most one external neighbor. Any such neighbor is neither an endpoint of another original path nor on another original closable path, by Lemma~\ref{lem:cover} applied before opening the cycles. It must be internal on an ordinary path, so has $Q$-degree at most one. In particular $t$ is in no seven-marker component. This reasoning also applies when the original cycle is a triangle.
+
+Process all seven-marker components first. In each, insert the six markers of the double-marker vertices before the marker of $r$. In the first six insertions $h(D)\ge q-5\ge4>z+p$. At the last insertion, $rt$ is physical because $r$ is the uncovered first vertex of an odd path. Since $t$ has received no marker yet, its physical star still misses a color. Thus $z\le2$, $p=0$ and $h(D)\ge q-6\ge3$. In every remaining component the load is at most six, and $h(D)\ge4>z+p$ throughout. All centers have the requisite capacity. Choose colors from the first vertex along each path and around the retained even cycles. The disjoint lists across $Q$ take care of every other core edge.
+\end{proof}
+
+\subsection{A certificate at degree seven}\label{sec:syl}
+The 16-vertex cubic Sylvester graph consists of a central vertex $0$ and three five-vertex shores. For $a\in\{1,6,11\}$ subdivide the edge $a(a+1)$ of the complete graph on $a,\ldots,a+3$ by $a+4$ and add $0(a+4)$. Each odd shore would need its bridge in any perfect matching. Thus no matching covers all its degree-three vertices. A maximum matching has size seven (the paths below exhibit one), whereas leaving $0$ uncovered permits at most six.
+
+\begin{prop}
+If $d=7$ and $H$ is a disjoint union of copies of the Sylvester graph, then $G$ admits a nine-total coloring with $A$ monochromatic.
+\end{prop}
+\begin{proof}
+On one copy use the two ordered paths
+\[
+ (9,7,8,6,10,0,5,1,3,2,4),\qquad (15,11,13,12,14).
+\]
+Skip each first vertex and pair consecutive vertices thereafter. The components of $Q$ have vertex sets
+\[
+ \{0,12,15\},\ \{1,3,4\},\ \{2,5\},\ \{6,8,9\},\ \{7,10\},\ \{11,13,14\}.
+\]
+In the following table the first row of each pair specifies successive marker centers, and the second gives the lower bound for $h(D)-z-p$ immediately before insertion.
+\begin{center}\small
+\begin{tabular}{l*{10}{r}}\toprule
+Center &15&14&14&13&11&11&13&12&12&10\\
+Margin &8&8&6&5&3&1&1&5&3&8\\\midrule
+Center &10&9&8&8&7&7&6&6&5&5\\
+Margin &6&8&6&4&4&2&3&1&8&6\\\midrule
+Center &4&4&3&1&1&3&2&2&0&0\\
+Margin &8&6&5&3&1&1&4&2&3&1\\\bottomrule
+\end{tabular}
+\end{center}
+To reproduce each entry, let $k_v$ count markers already placed at $v$. Use $p=k_v$, subtract the current group load from eight for $h(D)$, and count physical core neighbors $w$ for which $7-\mathbf1_{w\in V(M)}+k_w=8$. These are upper bounds for saturation under \emph{every} cut, as each vertex of $A$ always misses an ordinary color. All margins are positive. Read the lists along the two paths. Different copies have distinct dummies and can share neighbors in $A$.
+\end{proof}
+
+At degree seven an arbitrary path cover need not admit this schedule. Attach each vertex of a triangle by an edge to the middle of a separate three-vertex path. The triangle and the three paths give a four-path cover with no singleton. Three paths would require all six ends for the leaves, forcing each private three-path to stay intact and leaving the triangle uncovered. Make all twelve core vertices full by adding private neighbors in $A$. For this optimal cover the last marker at the seven-marker dummy has $h(D)=2$. If its center is $r$, its two group neighbors are saturated. At any of the other three centers a parallel marker and at least one saturated group neighbor already exist. The strict inequality fails for each last choice. The three edges leaving the triangle do cover the degree-three vertices, so Theorem~\ref{th:covered} still applies.
+
+\section{Odd cycle blocks and bouquets}\label{sec:cactus}
+A bouquet is a collection of cycles with one common vertex $p$ and otherwise disjoint vertex sets. We allow leaves at $p$ and allow the collection of cycles to be empty. An odd cycle graft identifies just one vertex of a new odd cycle with an existing vertex.
+
+\begin{theorem}
+Suppose that each component of $H$ can be obtained from a bouquet by successive odd cycle grafts. Then $\tc(G)\le d+2$. If $d\ge5$ one can require $A$ to be monochromatic.
+\end{theorem}
+\begin{proof}
+Use the classical bound up to degree four and let $q=d+1\ge6$ otherwise. For a graft $p,v_1,\ldots,v_{2j},p$ pair $v_1v_2,\ldots,v_{2j-1}v_{2j}$ in $M$. Each vertex is matched only at birth. Give every new vertex two markers, using one common dummy for $v_1,v_2$ and private dummies for the rest. Process grafts in birth order after the initial component. Each new matched vertex has at most one physical neighbor in its birth cycle. All descendant vertices still have positive slack, so $z\le1$, $p_{\rm old}\le1$ and $h(D)\ge q-3\ge3$. Once the parent color is fixed, give $v_1$ a different color and walk the opposite way from the parent to $v_2$. The two lists at $v_1v_2$ are disjoint. This works for a triangle and for a graft at a former leaf.
+
+For a bouquet with $b\ge1$ cycles, give the hub, its $\ell$ initial leaves and the first vertex $v_1$ of each even cycle a single marker apiece, all to $D_p$. On odd cycles use the graft rule. On an even cycle $p,v_1,\ldots,v_{2j-1},p$ pair $v_2v_3,\ldots,v_{2j-2}v_{2j-1}$. Use double markers at these vertices with a shared dummy for $v_2,v_3$ and private dummies elsewhere. If $e$ of the cycles are even, the initial shared load is $1+e+\ell\le2b+\ell\le d$. Insert the hub first and then the remaining singles. At their insertion only the hub can be a saturated physical neighbor, and $h(D_p)\ge2$. Insert the double markers as for a graft. The color of $v_1$ differs from the hub's. Choose at $v_2$ to avoid $v_1$ and work from the hub in the other direction to $v_3$. The shared dummy closes the cycle.
+
+If the initial bouquet is a star with at least one leaf, match its center to one leaf and send one marker from every initial vertex to a single dummy. Insert the center first and the matched leaf last. For all but the last insertion $h(D)\ge2$, with at most one saturated neighbor. Even when the star has $d$ leaves and only one color remains at the final insertion, the center edge of the last leaf is absent from the physical graph. Its descendants are unmarked and $z=p_{\rm old}=0$. All star adjacencies are protected. For a single initial vertex give it one private marker. This initializes every component and completes the graft induction.
+\end{proof}
+
+The theorem allows unbounded branching and depth. A general cactus can also have bridges between large blocks or even cycle grafts at several different hubs. Its numerical weak bound follows at once from three-colorability of the core and the four-color extension in Section~\ref{sec:ext}. Every $2$-degenerate core is also three-colorable, including every outerplanar core.
+
+\section{Regular hosts and the limits of shore matchings}\label{sec:separate}
+The bipartite and pseudoforest hypotheses extend total coloring in different directions. We first separate them independently of the choice of $A$. We then ask what can be gained from the tripartition itself when the core degree is large.
+
+\subsection{Two incomparable core classes}
+Use the following regular block. Start with $K_{d,d+1}$, with small shore $P$. Place a simple graph $J$ with $d/2$ edges on the large shore, allowing isolated vertices. Assign to each vertex $v$ of the large shore exactly $d_J(v)$ distinct small-shore vertices, assigning each member of $P$ once in total. Delete the corresponding cut edges. Every vertex now has degree $d$. A block of order $2d+1$ contains $d^2+d/2$ edges, more than $d$ matchings can cover there. Joining two copies by a two-edge switch on cut edges at large-shore isolates gives a connected regular graph on $4d+2$ vertices. Each block still contains $d^2+d/2-1>d^2$ edges for the choices below, proving Class~2. Connectedness follows also directly because the surviving large-shore isolates connect each small shore, and every nonisolated large-shore vertex has surviving cut neighbors. In any regular graph of positive degree, counting the cut of an independent set gives $\alpha(G)\le |V(G)|/2$.
+
+For $d=6t$, $t\ge2$, take $J$ to consist of $t$ triangles and isolated vertices. Each triangle has a common neighbor in $P$ since its vertices jointly miss at most six members of $P$. The host contains $K_4$ and is four-colorable, with the two small shores given one color and three colors on the large shores. No deletion of an independent set makes this host bipartite. Its displayed core has maximum degree two.
+
+For $d=32t$, $t\ge1$, take $t$ copies of $K_{2,3}$ and $2t$ double stars, with remaining vertices isolated. Here a double star consists of two adjacent centers, each with two leaves. This uses $6t+10t=d/2$ edges. Deleting the small shores gives a subcubic bipartite core. Fix \emph{any} independent set $I$ and a copy $J_0$ of $K_{2,3}$ in one block. If $|P-I|\ge9$, then $I$ misses one whole shore of $J_0$. Two vertices there remain, each missing at most three vertices of $P$. They have at least three common neighbors in $P-I$. If $|P-I|\le8$, at least four vertices of $P$ belong to $I$. Every vertex of $J_0$ sees one of them, so all of $J_0$ remains. In either case $G-I$ contains $K_{2,3}$ and cannot be a pseudoforest. The smallest two hosts have orders 130 and 258. In both families $|V(G)|/2<|V(G)|-d-1$.
+
+\subsection{A single matching deficit}
+Let $A,B,C$ now be three independent shores, and let $B_d,C_d$ denote the vertices of host degree $d$ in the indicated shores. By Fournier's theorem (see also~\cite[Lemma~2.3]{yap}), if the vertices of maximum degree in a simple graph induce a forest, its edges admit a coloring with that many colors (for positive maximum degree). In particular, for a graph of maximum degree at most $d$, an acyclic induced graph on its degree-$d$ vertices suffices for $d$-edge colorability, using Vizing's theorem if the degree drops.
+
+\begin{prop}\label{prop:deficit}
+If $G[B,C]$ has a matching covering all but at most one vertex of $B_d$, then $\tc(G)\le d+2$.
+\end{prop}
+\begin{proof}
+Assume $d>0$. In the bipartite graph between $C$ and $A\cup B$ a $d$-edge coloring gives a matching covering $C_d$. Combine it with the given matching to obtain a matching $P$ covering both $C_d$ and the specified subset of $B_d$. Indeed the union consists of common edges and alternating paths and cycles. On an even path its two ends lie on the same shore, and the matching responsible for that shore covers its required ends. On an odd path take the larger matching, and on a cycle take either. Internal vertices are always covered. In $G-P$ the degree-$d$ vertices lie in $A$ and at most one vertex of $B$, inducing a forest. Color $G-P$ in $d$ ordinary colors. Give $A$ and the $BC$ edges of $P$ color $X$, and $B$ and the $AC$ edges of $P$ color $Y$. At every vertex of $C$ an ordinary color is missing and may be chosen independently.
+\end{proof}
+
+One may interchange the shores separately in each component of $G[B,C]$. In particular a perfect matching on each nontrivial component suffices, putting isolates in $C$. A matching covering all full core vertices in the entire host exists when $d>0$. In Lemma~\ref{lem:tutte} take $T=B_d\cup C_d$. For an odd component of $G-S$ contained in $T$, the difference of degree sums on its two shores has absolute value at least $d$. Internal edges cancel, so its boundary in $S$ has size at least $d$. Counting at $S$ proves the criterion for $d>0$. The same proof only needs $G[T]$ bipartite and every vertex of $T$ of degree $d$.
+
+\begin{prop}\label{prop:overlap}
+Let $M_X$ be a matching of $G[B,C]$ and $M_Y$ a matching of the cut from $A$ to $B\cup C$. Put $J=G-M_X-M_Y$ and assume $d_J(v)<d$ on $B\cup C$. Let $Y_0\subseteq B\cup C$ be independent and disjoint from $V(M_Y)$. If $L=(B\cup C)-Y_0$ can be emptied by successively removing a vertex $v$ with $d-d_J(v)>d_{G[L]}(v)$ in the current $L$, then $\tc(G)\le d+2$.
+\end{prop}
+\begin{proof}
+The degree-$d$ vertices of $J$ are independent, so color its edges with $d$ ordinary colors. Give $A,M_X$ color $X$ and $Y_0,M_Y$ color $Y$. A remaining vertex has $d-d_J(v)$ ordinary candidates. In reverse deletion order fewer than this number have been excluded by previously colored neighbors. The two matchings may meet at a vertex, as their edge colors differ.
+\end{proof}
+
+\paragraph{Double-star witnesses.}
+In the regular block above take $d=10t$ and use $t$ double stars. Within each star write $u,v$ for the centers and $u_1,u_2$ and $v_1,v_2$ for their respective leaves. Choose $B$ to consist of $u,v_1,v_2$ per star and $A=P$. For Proposition~\ref{prop:overlap} take $uu_1,vv_1$ in $M_X$ and match every isolate and every $v,u_2,v_2$ into $P$ by $M_Y$. These $7t+1\le d$ targets satisfy Hall's condition because any set containing an isolate sees all of $P$, and every other set has at most $3t$ members and at least $d-3\ge3t$ neighbors. Give $B-\{v_2\text{ in each star}\}$ color $Y$. The only ordinary adjacency per star is $vv_2$, and the center $v$ has two missing ordinary colors. This proves the overlapping criterion works at every $t$, including orders $21,41,61,101$.
+
+For $t=1$ a single shore has just one deficit, as allowed in Proposition~\ref{prop:deficit}. For $t=2$ and this fixed $A$, every orientation of the two stars leaves at least one full $B$-leaf per star uncovered by any matching between $C$ and $A\cup B$. There are at most 15 vertices of $C$ even if all nine isolates are placed there. At least five vertices of $A$ remain full, at least three adjacent to both missed leaves. The full vertices after deletion contain a four-cycle. Thus relaxing the one-deficit condition to two cannot in general preserve its forest proof.
+
+To allow arbitrary re-selection of the three shores, use three such blocks, delete the two edges from one small-shore root of each block to two isolates, and join the roots in a triangle. For $t=1,2$ the orders and edge counts are respectively $(63,312)$ and $(123,1227)$. Each block remains overfull, with $103>100$ or $408>400$ internal edges. In every three-coloring all vertices of each small shore have the same color. To see this, any two such vertices jointly miss at most two double-star vertices, even at the root, whose extra deletions hit isolates. For two stars at least one star edge survives among their common neighbors (a vertex cover of two disjoint double stars has at least four vertices). For a single star one can compare every small-shore vertex to a fixed one whose deleted neighbor is a leaf: removing that leaf leaves a matching of size two, so any one further deletion still leaves an edge. The ends of this common edge force agreement. Each star is then colored in the other two colors since every star vertex has a small-shore neighbor. The root triangle forces a different small-shore color in each block.
+
+Whichever color is named $A$, some block therefore has its original $P$ in $A$. At order 63 the star in that block forces a deficit whichever remaining shore is named $B$. At order 123, both stars have a missed $B$-leaf, and the two leaves have at least 18 common neighbors in $P$. At most 15 vertices of $P$ can be matched to the local $C$, with at most one additional vertex (the root) matched outside. At least two full common neighbors remain, forcing a four-cycle under every choice. This concerns the single-shore mechanism. The graph satisfies the strong bound. Indeed take any total coloring of each original block. At its root the root color and the two deleted edge colors are distinct. In block $i$ ($i$ modulo three) rename these to $i,3+(i-1\bmod3),3+i$ respectively, and color the edge from root $i$ to root $i+1$ with $3+i$. The result is a total coloring in the original palette.
+
+For the 123-vertex graph Proposition~\ref{prop:overlap} itself also applies. In the first block keep the displayed plan (the cut matching can avoid the deleted edges by Hall's condition). In each other block put its old $C$ in the global $A$, put its six old $B$ vertices into $Y_0$, and match them into $P$ avoiding the root, using $M_X$. Each has at least $20-3-1$ choices. Match the other fourteen vertices of $P$ into the fifteen vertices of old $C$ using $M_Y$. Each nonroot misses at most one candidate and the root misses at most three, which gives Hall's condition for singleton and larger sets. Add the edge between these two roots to $M_X$. In the global three-coloring the two later blocks interchange the roles of the remaining two colors to make the root triangle proper. Their only ordinary-vertex constraint is the edge between the later roots, both covered twice. All other constraints reduce to those of the first block. For its cut matching after the deletions, a target set containing an isolate sees at least 19 small-shore vertices and there are only 15 targets. Sets without an isolate have at most six targets. This verifies the claimed avoidance.
+
+\subsection{How many colors must appear on vertices?}
+The next family shows why retaining a prescribed tripartition as the entire vertex palette cannot prove the strong bound in general. Its extremal value can be computed exactly.
+
+\begin{theorem}\label{th:palette}
+For $d=2m\ge4$, form $S_d$ from $K_{d,d}$ by deleting $m$ independent edges and joining a new vertex $a$ to all their endpoints. The graph is regular, tripartite and Class~2. Among its total colorings with at most $d+2$ colors, the minimum number of colors appearing on vertices is $m+1$.
+\end{theorem}
+\begin{proof}
+The graph has $2d+1$ vertices and $d^2+m$ edges, more than $d$ matchings of size at most $d$ can cover. Write $B,C$ for its original shores. For each of the $d+2$ available colors $i$ write $b_i,c_i$ for its vertex multiplicities on those shores. A color present on both can only occur once on each, on the ends of one deleted edge, and cannot occur at $a$. Let $t$ count such colors and $p$ count all colors used on vertices. The $BC$ edges of color $i$ form a matching of size at most $d-\max(b_i,c_i)$. An edge of that color at $a$ can increase this bound by at most one. If $b_i=c_i$, it uses one of the equally numerous available vertices on one shore, so there is no increase. No increase is possible for the color of $a$ either. Thus at most $p-t-1$ colors can increase the bound. Since $\sum_i\max(b_i,c_i)=2d-t$,
+\[
+ d^2+m\le d(d+2)-(2d-t)+(p-t-1)=d^2+p-1.
+\]
+
+For equality, index $B=(b_0,\ldots,b_{d-1})$ and $C=(c_0,\ldots,c_{d-1})$ and delete $b_ic_i$ for $0\le i<m$. Start with the ordinary edge color $i+j\pmod d$ on $b_ic_j$ of $K_{d,d}$, with extra vertex colors $X$ on $B$ and $Y$ on $C$. The deleted edges have distinct even colors $2i$. Let $s$ be the least odd integer at least $m$. For $0\le i<m-2$ the indices $j_i=i+s$ are distinct and lie between $m$ and $d-1$. On $b_ic_{j_i}$ replace the odd color $t_i=2i+s\pmod d$ by $Y$, and give $c_{j_i}$ its released color $t_i$. The $t_i$ are distinct. Now color the edges at $a$ by the following rule.
+\begin{center}
+\begin{tabular}{lcc}\toprule
+Index & $ab_i$ & $ac_i$\\\midrule
+$0\le i<m-2$ & $t_i$ & $2i$\\
+$i=m-2$ & $Y$ & $2i$\\
+$i=m-1$ & $2i$ & $X$\\\bottomrule
+\end{tabular}
+\end{center}
+Each indicated ordinary color was just released at the required endpoint. The edges changed to $Y$ form a matching disjoint in endpoints from $ab_{m-2}$, and their $C$ endpoints now carry ordinary colors. The star at $a$ sees all $m$ even colors, $m-2$ distinct odd colors, $X$ and $Y$. Give $a$ an unused odd color. Its neighbors still carry only $X,Y$. The vertex palette consists exactly of $X,Y$, the $m-2$ colors $t_i$, and the color of $a$. The same construction works with the first row empty when $m=2$.
+\end{proof}
+
+\subsection{Frozen lists on a quartic bipartite core}
+At the next core degree, disjoint pairs across a perfect matching need not suffice. In $K_{4,4}$ use matching edges $b_ic_i$ for $0\le i\le3$. Consider these pairs of ordinary colors.
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+$i$ &0&1&2&3\\\midrule
+$L(b_i)$ &$01$&$02$&$12$&$34$\\
+$L(c_i)$ &$23$&$13$&$04$&$12$\\\bottomrule
+\end{tabular}
+\end{center}
+The shores must use disjoint color sets. The first three left lists require at least two of $0,1,2$ on the left, and the last right list requires $1$ or $2$ on the right. Hence $0$ is on the left, forcing $4$ on the right, then $3$ on the left. The first two right lists now force both $2$ and $1$ to the right, a contradiction.
+
+These exact lists occur in a host with $d=7$. Color the three nonzero cyclic shifts between the shores by $5,6,7$. Give each core vertex three private cut edges colored by the complement of its pair in $\{0,1,2,3,4\}$. Identify one exterior neighbor of $b_0$ with one of $c_0$ having a different port color. The host has 31 vertices and contains a triangle when the matching edges are restored. Four markers at each matching dummy realize the two disjoint pairs. The frozen lists have no solution among the $2^8$ choices, although the original graph admits nine colors by Proposition~\ref{prop:deficit}. This certifies a limit of the list recovery step. A quartic bipartite core with a perfect matching has at least eight vertices, since the shores are equal and each has at least four.
+
+\section{Extending a prescribed vertex coloring}\label{sec:ext}
+Marker edges give the vertices their colors after the physical edges have been colored. Some hypotheses admit the reverse order. Fix a proper vertex coloring $f:V(G)\to[k]$. An edge $uv$ assigned a color in this same palette has list
+\[
+                  L_f(uv)=[k]\setminus\{f(u),f(v)\}.
+\]
+The other colors can be assigned, one per matching, to parts of a known edge coloring. For instance, for $k=4$ and $d\ge1$, leave two classes of a Vizing $(d+1)$-edge coloring for the shared palette. Their union consists of paths and even cycles, and each edge has a two-element list. Coloring it from the lists gives a $(d+3)$-total coloring retaining $f$, as observed in~\cite{bas}. For the strong bound on four-colorable hosts, or the weak bound with six or seven prescribed colors, the loss of one edge-color class becomes important.
+
+\begin{theorem}\label{th:delete}
+Take $(k,s,r)$ equal to $(4,2,2)$, $(6,3,3)$ or $(7,3,4)$ and assume $d\ge r$. If $G-e$ has a $d$-edge coloring for some edge $e$, then every proper $[k]$-vertex coloring extends to a $(d+s)$-total coloring. The same holds if $e$ is replaced by a matching $N$ and some $d$-edge coloring of $G-N$ has a set of $r$ colors of which at least one is missing at each vertex of $V(N)$.
+\end{theorem}
+\begin{proof}
+For $e=uv$ choose one missing color at each end in $G-e$. Include both (or their common value) among $r$ colors. In the matching version use the given $r$ colors. Let $F$ be the union of their classes and $N$, allowing $N=\{e\}$. Every endpoint of $N$ previously saw at most $r-1$ selected colors, so $\Delta(F)\le r$. Relabel the other $d-r$ matchings with distinct colors outside $[k]$.
+
+For $r=2$ each edge list has size two. An odd cycle with identical edge lists would have the same complementary pair as the labels on the ends of every edge. That pair would properly two-color the odd cycle. Thus every odd cycle has unequal consecutive lists, and all components can be colored.
+
+For $r=3$ the lists have size four. Each vertex of the line graph has degree at most four. In a component with a vertex of degree at most three, greedily color vertices in nonincreasing distance from it. Otherwise the underlying nontrivial component is cubic. Take an endpoint $v$ of a longest path. Its three neighbors lie on the path, two at positions of the same parity. The intervening segment and the two edges to $v$ give an even cycle. In the line graph color edges off this cycle in nonincreasing distance from its edge set. Each has a later neighbor and loses at most three colors. Each cycle edge retains at least two choices because it has at most two incident off-cycle edges. Finish around the even cycle.
+
+For $r=4$ the lists have size five. Juvan, Mohar and \v{S}krekovski~\cite[Corollary~3.1]{jms} proved five-edge-choosability for simple graphs of maximum degree four. In all cases the palette size is $d-r+k=d+s$.
+\end{proof}
+
+This includes $d$-edge-critical graphs (Class~2 graphs for which every single-edge deletion admits $d$ edge colors). For $d<r$ the numerical bound follows classically. The matching version reaches hosts with two disjoint overfull subgraphs, since removing one edge cannot reduce both excesses. The verifier includes a connected 38-vertex example of maximum degree 15 with two 19-vertex blocks each containing 136 edges.
+
+\paragraph{Six labels.}
+Write W6 for the assertion that if $F$ is a simple four-edge-colorable graph and $f:V(F)\to[6]$ is proper, then its edges can be colored from $L_f$. For $d\ge3$ one could apply W6 to four classes of a Vizing coloring, relabeling the remaining $d-3$ classes by high colors. This would prove the weak bound for all six-colorable hosts while preserving their given labels. The general weak bound for six-colorable graphs is among the problems raised in~\cite[Section~6]{bas}. W6 is a restricted consequence of the list edge coloring conjecture, since the lists have size four. It is also covered conjecturally by Schauz's forbidden-color scheduling conjecture with one announced absence per vertex~\cite[Conjecture~2.1]{sched}. Galvin's list theorem~\cite{galvin} handles bipartite $F$, and McDonald and Puleo~\cite{mp} handle $F$ in which any two odd cycles have at most one common edge.
+
+In a fixed four-edge coloring suppose two classes have endpoint sets that respectively avoid labels $a,b$, where $a\ne b$. Give those matchings colors $a,b$. The remaining two classes form paths and even cycles, and their edges retain at least two colors after $a,b$ are also removed. In particular four or fewer distinct vertex labels suffice. In a four-regular example with all six labels present, every original color class is perfect and the condition cannot apply.
+
+\paragraph{A cancellation example.}
+For a four-regular four-edge-colorable graph, order the edges lexicographically and restrict this order to each vertex. The product of the local Vandermonde polynomials in the incident edge variables has degree $3|E|$. The coefficient of $\prod_e x_e^3$ is the signed sum over ordered one-factorizations. Indeed, apply univariate coefficient interpolation in each variable with evaluation set $\{0,1,2,3\}$. All other monomials of the same total degree have an exponent less than three somewhere and contribute zero. Only proper edge colorings survive. Each color appears on $|V|/2$ edges, so the magnitude of the denominator cancels the product of the local Vandermonde magnitudes. The product of the four univariate denominators has positive sign. Each term is the product of the local permutation signs. With arbitrary four-element lists the same extraction shows that a nonzero coefficient guarantees a valid list coloring. This is the signed-factorization method studied by Schauz~\cite{sign}.
+
+For the eight-vertex graph with edges
+\[
+ 01,02,05,07,13,15,16,23,24,25,34,36,46,47,57,67
+\]
+(where $ij$ denotes $\{i,j\}$), fixing the colors at vertex zero in order leaves two positive and two negative factorizations. Their contributions cancel. This graph belongs to Schauz's eight-vertex zero-sum classification~\cite[Section~4.1]{sign}. Direct extension succeeds for all 104 proper label partitions into at most six parts on this graph.
+
+\paragraph{Consequences for total graphs.}
+The total graph $T(G)$ has vertex set $V(G)\cup E(G)$ with adjacency given by the conflicts of a total coloring. Thus $\chi(T(G))=\tc(G)$. Basavaraju et al.~\cite[Theorems~30 and~40]{bas} prove that the weak bound on a subgraph-closed class implies Hadwiger's conjecture for its total graphs, and prove the weak bound for five-colorable graphs (componentwise). Every subcubic $H$ is greedily four-colorable, and a fifth color suffices for $A$. Hence $T(G)$ contains a complete minor of order $\tc(G)$ for \emph{every} subcubic core, including degree-seven hosts outside Theorem~\ref{th:covered}. The same reasoning covers the hosts here with three-colorable cores.
+
+\section{Finite verification and remaining cases}\label{sec:checks}
+The proofs of the infinite graph classes use the fan inequality, matching and path-cover arguments. The \href{https://github.com/zxcipo753/total-coloring-independent-cores}{accompanying Python programs} check finite constructions with integer arithmetic and finite search. For a completed coloring the checker returns to the original edge list, checks the palette, verifies a distinct color on every member of each vertex star together with its center, and checks that the ends of each edge differ. No SAT solver or proof assistant is used. The table in Section~\ref{sec:syl} is additionally checked from degree bounds, independently of a choice of exterior neighbors. This gives that finite certificate its all-host quantifier.
+
+The subcubic bipartite tests include 1,151 hosts and the two regular separating graphs. The pseudoforest tests include 225 hosts and three further four-chromatic regular graphs. There are 104 actual leaf repairs in the first set. Among 344 matching-covered hosts there are 588 exceptional cycles and 96 pairs of initial roots. The degree-eight path-cover construction is exercised on 403 hosts, including all 253 subcubic core isomorphism classes of orders one through seven. Four load-seven components occur in this test. Odd-cycle grafts are tested on 95 hosts with 742 blocks, separately from 65 mixed bouquets and 40 bouquets or stars with further grafts.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Order of $F$ & $\Delta(F)\le4$ graphs & Four-edge-colorable & Label partitions\\\midrule
+1--6 combined & 174 & 168 & 4,973\\
+7 & 510 & 489 & 58,758\\
+8 & 2,590 & 2,536 & 1,061,602\\\midrule
+\multicolumn{3}{l}{Exhaustive nonempty orders through eight} & 1,125,333\\
+\multicolumn{3}{l}{Supplementary inputs, overlaps allowed} & 992\\
+\multicolumn{3}{l}{Total checked extensions} & 1,126,325\\\bottomrule
+\end{tabular}
+\end{center}
+
+For the census add one vertex with every allowable neighbor set to each preceding graph. Sort degree classes and minimize the adjacency code over all permutations within classes. This yields one representative per graph isomorphism class. Indeed, deleting a vertex of a target leaves an eligible smaller graph, and reconstruction followed by canonicalization recovers its class. An exact edge-color search tests four-edge-colorability first. Then enumerate proper labels in order of first occurrence, using at most six names. This removes global color permutations. Distinct partitions may still be equivalent under a graph automorphism. Each admissible instance is solved by branching on an uncolored edge with the fewest remaining colors, trying all admissible colors if necessary. Each returned word is separately checked on its original edges. The empty graph is immediate.
+
+The fast suite combines orders one through six with 992 supplementary inputs drawn from all label partitions on $K_{4,4}$, $K_{2,2,2}$ and $K_5$ minus two disjoint edges (212, 8 and 4), 24 each on the Petersen graph and a four-regular augmentation, and 720 samples on unions of four perfect matchings. Thus it checks 5,965 inputs. The optional census adds precisely the 1,120,360 inputs of orders seven and eight in the table. All passed. Consequently a counterexample to W6 has at least nine vertices.
+
+At degree seven the principal remaining core question is whether the strong bound holds for arbitrary bridged subcubic cores lacking a matching covering their degree-three vertices. Another boundary is the interaction of even cycle blocks and arbitrary bridges in a general cactus. The quartic frozen-list example explains why an extension to all bipartite cores of maximum degree four would require additional control over the lists or a different way of choosing the vertex colors.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the arbitrary-degree total coloring problem beyond an independent set, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{bas} M. Basavaraju, L. S. Chandran, M. C. Francis and A. Naskar.
+\doi{10.37236/11032}{Weak total coloring conjecture and Hadwiger's conjecture on total graphs}.
+\emph{Electron. J. Combin.} \textbf{31} (2024), no.~1, Paper P1.4, 21 pp.
+\bibitem{near} M. Bonamy, K. K. Dabrowski, C. Feghali, M. Johnson and D. Paulusma.
+\doi{10.1002/jgt.22683}{Recognizing graphs close to bipartite graphs with an application to colouring reconfiguration}.
+\emph{J. Graph Theory} \textbf{98} (2021), no.~1, 81--109.
+\bibitem{chewth} K. H. Chew. \emph{Edge colorings and total colorings of graphs and multigraphs}.
+Ph.D. thesis, University of New South Wales, 1994. The bound used here is quoted in~\cite[Theorem~22]{bas}.
+\bibitem{chewfan} K. H. Chew.
+\doi{10.1016/S0012-365X(96)00086-6}{On Vizing's theorem, adjacency lemma and fan argument generalized to multigraphs}.
+\emph{Discrete Math.} \textbf{171} (1997), nos.~1--3, 283--286.
+\bibitem{chc} A. G. Chetwynd, A. J. W. Hilton and Z. Cheng.
+\doi{10.1112/jlms/s2-44.2.193}{The total chromatic number of graphs of high minimum degree}.
+\emph{J. London Math. Soc.} (2) \textbf{44} (1991), no.~2, 193--202.
+\bibitem{galvin} F. Galvin.
+\doi{10.1006/jctb.1995.1011}{The list chromatic index of a bipartite multigraph}.
+\emph{J. Combin. Theory Ser. B} \textbf{63} (1995), no.~1, 153--158.
+\bibitem{hilton} A. J. W. Hilton and H. R. Hind.
+\doi{10.1016/0012-365X(93)90329-R}{The total chromatic number of graphs having large maximum degree}.
+\emph{Discrete Math.} \textbf{117} (1993), nos.~1--3, 127--140.
+\bibitem{hind} H. R. Hind.
+\doi{10.1007/BF01787726}{An upper bound for the total chromatic number}.
+\emph{Graphs Combin.} \textbf{6} (1990), no.~2, 153--159.
+\bibitem{degenerate} S. Isobe, X. Zhou and T. Nishizeki.
+\href{https://www.ecei.tohoku.ac.jp/alg/nishizeki/sub/j/DVD/PDF_J/J170.pdf}{Total colorings of degenerate graphs}.
+\emph{Combinatorica} \textbf{27} (2007), no.~2, 167--182.
+\bibitem{jms} M. Juvan, B. Mohar and R. \v{S}krekovski.
+\href{https://www.sfu.ca/~mohar/Reprints/1999/BM99_JGT32_Juvan_5EdgeChoosable.pdf}{Graphs of degree 4 are 5-edge-choosable}.
+\emph{J. Graph Theory} \textbf{32} (1999), no.~3, 250--264.
+\bibitem{k4} A. V. Kostochka.
+\doi{10.1016/0012-365X(77)90146-7}{The total coloring of a multigraph with maximal degree 4}.
+\emph{Discrete Math.} \textbf{17} (1977), no.~2, 161--163.
+\bibitem{k5} A. V. Kostochka.
+\doi{10.1016/0012-365X(95)00286-6}{The total chromatic number of any multigraph with maximum degree five is at most seven}.
+\emph{Discrete Math.} \textbf{162} (1996), nos.~1--3, 199--214.
+\bibitem{mp} J. McDonald and G. J. Puleo.
+\doi{10.1016/j.disc.2017.11.012}{The list chromatic index of simple graphs whose odd cycles intersect in at most one edge}.
+\emph{Discrete Math.} \textbf{341} (2018), no.~3, 713--722.
+\bibitem{ros} M. Rosenfeld.
+\doi{10.1007/BF02771690}{On the total coloring of certain graphs}.
+\emph{Israel J. Math.} \textbf{9} (1971), no.~3, 396--402.
+\bibitem{sanchez} A. S\'anchez-Arroyo.
+\doi{10.1016/0012-365X(89)90187-8}{Determining the total colouring number is NP-hard}.
+\emph{Discrete Math.} \textbf{78} (1989), no.~3, 315--319.
+\bibitem{sasaki} D. Sasaki, S. Dantas, C. M. H. de Figueiredo and M. Preissmann.
+\doi{10.21711/231766362012/rmc4213}{Total chromatic number of some families of graphs with maximum degree 3}.
+\emph{Mat. Contemp.} \textbf{42} (2014), 123--132.
+\bibitem{sched} U. Schauz.
+\doi{10.1016/j.ejor.2016.04.056}{The tournament scheduling problem with absences}.
+\emph{European J. Oper. Res.} \textbf{254} (2016), no.~3, 746--754.
+\href{https://arxiv.org/abs/1509.00488}{arXiv:1509.00488}.
+\bibitem{sign} U. Schauz. \href{https://arxiv.org/abs/1705.00484}{Orientations of 1-factorizations and the list chromatic index of small graphs}. Preprint, arXiv:1705.00484, 2017.
+\bibitem{vij} N. Vijayaditya.
+\doi{10.1112/jlms/s2-3.3.405}{On total chromatic number of a graph}.
+\emph{J. London Math. Soc.} (2) \textbf{3} (1971), no.~3, 405--408.
+\bibitem{six} P. Wu and Q. Peng.
+\href{https://hexagonmath.org/pdf/2612.00547v2}{Total eight-coloring of graphs of maximum degree at most six}.
+Preprint, Hexagon 2612.00547v2 (2026).
+\doi{10.5281/zenodo.24879538}{doi:10.5281/zenodo.24879538}.
+\href{https://github.com/zxcipo753/total-coloring-d6}{Source and verification repository}.
+\bibitem{yap} H. P. Yap and K. H. Chew.
+\doi{10.1017/S1446788700035801}{Total chromatic number of graphs of high degree, II}.
+\emph{J. Austral. Math. Soc. Ser. A} \textbf{53} (1992), no.~2, 219--228.
+\end{thebibliography}
+\end{document}

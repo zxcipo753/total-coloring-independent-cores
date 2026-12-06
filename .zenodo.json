@@ -1,10 +1,10 @@
 {
   "title": "Total coloring beyond an independent set",
-  "description": "For a finite simple graph of maximum degree d, deleting an independent set to leave a pseudoforest or a subcubic bipartite graph suffices for a total coloring with d+2 colors. An arbitrary subcubic remainder suffices when d is at least eight. A matching covering its degree-three vertices lowers this threshold to seven. A multigraph fan insertion inequality constructs disjoint vertex-color lists on shared auxiliary endpoints. Further results treat odd cycle grafts, edge-deletion precoloring extension, and the exact minimum vertex palette on a regular tripartite family. The accompanying standard-library verifier reproduces the six-label extension census through order eight.",
+  "description": "Deleting an independent set from a finite simple graph of maximum degree d leaves a core. If the core is a pseudoforest or a subcubic bipartite graph, the host has a total coloring with d+2 colors. A subcubic core suffices in maximum degree eight or higher. A matching covering its degree-three vertices lowers the threshold to seven. This version gives the exact low-degree criterion for extending a prescribed vertex labeling, explains the role of parallel edges in the multigraph fan inequality, and details the odd-cycle and path-cover arguments at the degree thresholds. Deleting m independent edges of the complete bipartite graph with two shores of size 2m and joining their endpoints to one new vertex gives a regular tripartite graph. For every m at least two, exactly m+1 vertex colors are necessary and sufficient within a total palette of size 2m+2.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-07",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "access_right": "open",
   "license": "cc-by-4.0",
   "creators": [
@@ -29,7 +29,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/total-coloring-independent-cores/tree/v1.0.0",
+      "identifier": "https://github.com/zxcipo753/total-coloring-independent-cores/tree/v1.0.1",
       "relation": "isSupplementedBy",
       "resource_type": "software"
     }

@@ -1,6 +1,6 @@
 # Total coloring beyond an independent set
 
-Qian Peng (corresponding author) and Peiwei Wu, December 7, 2026. [Preprint PDF](https://github.com/zxcipo753/total-coloring-independent-cores/releases/download/v1.0.0/total-coloring-independent-cores.pdf) · [TeX source](total-coloring-independent-cores.tex) · [Verification source release](https://github.com/zxcipo753/total-coloring-independent-cores/releases/tag/v1.0.0)
+Qian Peng (corresponding author) and Peiwei Wu, December 7, 2026. [Preprint PDF](https://github.com/zxcipo753/total-coloring-independent-cores/releases/download/v1.0.1/total-coloring-independent-cores.pdf) · [TeX source](total-coloring-independent-cores.tex) · [Verification source release](https://github.com/zxcipo753/total-coloring-independent-cores/releases/tag/v1.0.1)
 
 Let A be an independent set in a finite simple graph G of maximum degree d, and let H = G − A. The paper proves the following bounds on the number of colors needed for a total coloring.
 
@@ -14,6 +14,8 @@ Let A be an independent set in a finite simple graph G of maximum degree d, and 
 | Single-hub cycle bouquets with hub leaves and successive odd cycle grafts | All d | d ≥ 5 |
 
 The fan insertion lemma allows several markers at a vertex and accounts for the slack and multiplicity at each neighbor. Sharing a dummy endpoint forces disjoint lists. The Sylvester certificate handles every degree-seven host with that cubic core. The general degree-seven case for bridged subcubic cores without a covering matching remains open. The pseudoforest and bipartite constructions work directly at six. The separate result used for other degree-six hosts is by Peiwei Wu and Qian Peng. [Degree-six preprint](https://hexagonmath.org/pdf/2612.00547v2)
+
+For a prescribed proper labeling into four, six, or seven colors, the deletion theorem uses a palette of size d + s, with s = 2, 3, or 3 respectively. Below d = k − s, an extension within that palette exists exactly when the labeling uses at most d + s distinct colors.
 
 The paper also gives regular Class 2 examples distinguishing the two all-degree core classes, an exact vertex-palette minimum of m + 1 on a family of 2m-regular tripartite graphs, and fixed-vertex-color extension theorems under an edge or matching deletion hypothesis.
 

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using its results or verification software."
 title: "Total coloring beyond an independent set"
-version: "1.0.0"
+version: "1.0.1"
 date-released: 2026-12-07
 type: software
 repository-code: "https://github.com/zxcipo753/total-coloring-independent-cores"
@@ -21,8 +21,8 @@ preferred-citation:
   title: "Total coloring beyond an independent set"
   year: 2026
   month: 12
-  version: "1.0.0"
-  url: "https://github.com/zxcipo753/total-coloring-independent-cores/releases/tag/v1.0.0"
+  version: "1.0.1"
+  url: "https://github.com/zxcipo753/total-coloring-independent-cores/releases/tag/v1.0.1"
   authors:
     - family-names: Peng
       given-names: Qian

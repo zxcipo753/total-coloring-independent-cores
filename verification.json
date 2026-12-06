@@ -629,9 +629,9 @@
         "proper_label_partitions": 104
       }
     },
-    "elapsed_seconds": 3.3693858339975122,
-    "peak_rss_mib": 49.96875,
-    "process_peak_rss_bytes": 52428800,
+    "elapsed_seconds": 3.3709434999982477,
+    "peak_rss_mib": 49.8125,
+    "process_peak_rss_bytes": 52264960,
     "process_wall_seconds": 3.42,
     "python": "3.13.5",
     "result_sha256": "5c571730d06647799831bd4dc6dae460220231ddf9986c3b83c1e31011481c1c"
@@ -653,10 +653,10 @@
       },
       "words_sha256": "d14267efec55f8bc4ecb1e2dfa6703376d38311c754035fa44d4368d16504349"
     },
-    "elapsed_seconds": 29.018845000005967,
-    "peak_rss_mib": 53.0625,
-    "process_peak_rss_bytes": 55640064,
-    "process_wall_seconds": 29.06,
+    "elapsed_seconds": 28.861605332996987,
+    "peak_rss_mib": 53.703125,
+    "process_peak_rss_bytes": 56311808,
+    "process_wall_seconds": 28.9,
     "python": "3.13.5",
     "result_sha256": "77c9d95f4f06b953ac45a79f4b178dfa7398b22cdfef5b6339bda69cccf445ab"
   }
